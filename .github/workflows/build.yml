@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o AwqafBoost.zip
+      - run: unzip -o AwqafBoost-source.zip
       - name: Use Google's Maven Central mirror (avoids 429 errors)
         run: |
           cat > settings.gradle <<'GRADLE'
@@ -39,5 +39,5 @@ jobs:
           exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: AwqafBoost
+          name: AwqafBoost-APK
           path: app/build/outputs/apk/debug/app-debug.apk
