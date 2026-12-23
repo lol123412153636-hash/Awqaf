@@ -31,3 +31,14 @@ jobs:
           rootProject.name = 'AwqafBoost'
           include ':app'
           GRADLE
+      - name: Build (up to 3 tries)
+        run: |
+          for i in 1 2 3; do
+            gradle :app:assembleDebug --no-daemon && exit 0
+            sleep 60
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AwqafBoost-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
