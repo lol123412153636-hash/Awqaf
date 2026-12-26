@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -10,7 +11,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: unzip -o AwqafBoost-source.zip
-      - run: sed -i 's/}, 1500);/}, 500);/' app/src/main/java/com/boost/awqaf/Hook.java
+      - run: sed -i 's/}, 1500);/}, 300);/' app/src/main/java/com/boost/awqaf/Hook.java
       - name: Use Google's Maven Central mirror (avoids 429 errors)
         run: |
           cat > settings.gradle <<'GRADLE'
